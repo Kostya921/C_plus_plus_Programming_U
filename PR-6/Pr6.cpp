@@ -13,13 +13,13 @@ int task1() {
     random_device rd;
     mt19937 gen(rd());
 
-    uniform_int_distribution<int> numbers(-100, 100);
+    uniform_real_distribution<double> numbers(-100.0, 100.0);
 
-    vector<int> numbersArray = {};
+    vector<double> numbersArray = {};
 
     for (int i = 0; i < 5; i++) {
-        int randomNumber = numbers(gen); // number from -100 to 100
-        cout << "Random number: " << randomNumber << endl;
+        double randomNumber = numbers(gen); // number from -100 to 100
+        //cout << "Random number: " << randomNumber << endl;
         numbersArray.push_back(randomNumber);
     }
     
@@ -27,7 +27,7 @@ int task1() {
 
 
     cout << "{ ";
-    for (int number : numbersArray) {
+    for (double number : numbersArray) {
         cout << number << " ";
     }
     cout << "}";
@@ -40,7 +40,7 @@ int task1() {
 
     cout << "Positive numbers of array: ";
 
-    for (int number : numbersArray) {
+    for (double number : numbersArray) {
         if (number > 0) {
             cout << number << " ";
             c++;
@@ -60,10 +60,10 @@ double task2() {
     random_device rd;
     mt19937 gen(rd());
 
-    uniform_int_distribution<int> numbers(-100, 100);
+    uniform_real_distribution<double> numbers(-100.0, 100.0);
     
     //1v (static array)
-    int Arr[5] = {
+    double Arr[5] = {
         numbers(gen),
         numbers(gen),
         numbers(gen),
@@ -81,7 +81,7 @@ double task2() {
     cout << *Min << " " << *Max << endl;
     
     //2v (vector array - 2 variables)
-    /*vector<int> Arr1 = {4, 2, 8, 1, 9, 5};
+    /*vector<double> Arr1 = {4, 2, 8, 1, 9, 5};
     
     auto minIt = min_element(Arr1.begin(), Arr1.end());
     auto maxIt = max_element(Arr1.begin(), Arr1.end());
@@ -96,7 +96,7 @@ double task2() {
 
 
     cout << "{ ";
-    for (int number : Arr) {
+    for (double number : Arr) {
         cout << number << " ";
     }
     cout << "}";
