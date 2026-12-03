@@ -12,14 +12,14 @@ double task1() {
     random_device rd;
     mt19937 gen(rd());
 
-    uniform_int_distribution<int> numbers(-100, 100);
+    uniform_real_distribution<double> numbers(-100.0, 100.0);
 
-    int Arr[2][3] = {
+    double Arr[2][3] = {
         {numbers(gen), numbers(gen), numbers(gen)},
         {numbers(gen), numbers(gen), numbers(gen)}
     };
     
-    vector<int> NegativeArr = {};
+    vector<double> NegativeArr = {};
 
     cout << "{\n";
     for (int i = 0; i < 2; i++) {
@@ -45,7 +45,7 @@ double task1() {
         return 0.0;
     }
     cout << "Negative numbers of array: ";
-    for (int negativeElement : NegativeArr) {
+    for (double negativeElement : NegativeArr) {
         cout << negativeElement << " ";
 
         Avg += negativeElement;
@@ -69,9 +69,9 @@ void task2() {
     random_device rd;
     mt19937 gen(rd());
 
-    uniform_int_distribution<int> numbers(-100, 100);
+    uniform_real_distribution<double> numbers(-100.0, 100.0);
     
-    int Arr[5][3] = {
+    double Arr[5][3] = {
         {numbers(gen), numbers(gen), numbers(gen)},
         {numbers(gen), numbers(gen), numbers(gen)},
         {numbers(gen), numbers(gen), numbers(gen)},
