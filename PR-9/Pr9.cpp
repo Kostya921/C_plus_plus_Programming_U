@@ -1,8 +1,35 @@
 #include <iostream>
 #include <cmath>
-#include <algorithm>
+#include <windows.h>
+#include <string>
 
 using namespace std;
+
+
+void getConsoleSize(int& width, int& height) {
+
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);
+
+    width = csbi.srWindow.Right - csbi.srWindow.Left + 1;
+    height = csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
+
+}
+
+
+void enableANSI() {
+
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dwMode = 0;
+
+    GetConsoleMode(hOut, &dwMode);
+
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+
+    SetConsoleMode(hOut, dwMode);
+
+}
 
 
 int task1(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
@@ -11,6 +38,9 @@ int task1(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     
     return b + d;
 }
+
+
+bool isFirstTimeCalled = false;
 
 
 int task2(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
@@ -44,9 +74,12 @@ int task2(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
     }
 
     
+    if (!isFirstTimeCalled) {
+        cout << "The lowest number is: " << lowest << endl;
+        cout << "The second lowest number is: " << pre_lowest << endl;
 
-    cout << "The lowest number is: " << lowest << endl;
-    cout << "The second lowest number is: " << pre_lowest << endl;
+        isFirstTimeCalled = true;
+    }
 
     
     return pow(pre_lowest - lowest, 2);
@@ -55,6 +88,11 @@ int task2(unsigned int a, unsigned int b, unsigned int c, unsigned int d) {
 
 int main()
 {
+    enableANSI();
+
+    int width = 0, height = 0;
+    getConsoleSize(width, height);
+    
 
     unsigned int a, b, c, d;
 
@@ -80,10 +118,35 @@ int main()
 
 
     if (task == 1) {
-        cout << "\nThe sum of the second and fourth numbers is: " << task1(a, b, c, d) << endl;
+        cout << "\nThe sum of the second and fourth numbers is: " << endl;
+
+        int x = (width - to_string(task1(a, b, c, d)).length()) / 2;
+        int y = height / 2;
+
+        cout << "\033[2J";
+
+        cout << "\033[" << y + 1 << ";" << x + 1 << "H";
+
+        cout << "\033[33;44m" << to_string(task1(a, b, c, d)) << "\033[0m";
+
+        cout << "\033[" << height << ";1H";
+
     }
     else {
-        cout << "\nThe square of the difference between the lowest and second lowest numbers is: " << task2(a, b, c, d) << endl;
+
+        int x = (width - to_string(task2(a, b, c, d)).length()) / 2;
+        int y = height / 2;
+        
+
+        cout << "\nThe square of the difference between the lowest and second lowest numbers is: " << endl;
+
+        cout << "\033[2J";
+
+        cout << "\033[" << y + 1 << ";" << x + 1 << "H";
+        
+        cout << "\033[33;44m" << to_string(task2(a, b, c, d)) << "\033[0m";
+
+        cout << "\033[" << height << ";1H";
     }
     
  
